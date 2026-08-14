@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { ServiceHealthCard } from "./components/ServiceHealthCard";
 import { PredictionCard } from "./components/PredictionCard";
+import { PipelineHealthBadge } from "./components/PipelineHealthBadge";
+import { PredictionTimeline } from "./components/PredictionTimeline";
 
 const TRACKED = [
   { service: "db", metricName: "connection_pool_usage" },
@@ -21,6 +23,7 @@ export default function Home() {
 
   return (
     <main className="p-8 space-y-8">
+      <PipelineHealthBadge />
       <section>
         <h2 className="text-lg font-semibold mb-3">Service Health</h2>
         <div className="grid grid-cols-3 gap-4">
@@ -32,6 +35,10 @@ export default function Home() {
         <div className="grid grid-cols-2 gap-4">
           {predictions.map((p: any) => <PredictionCard key={`${p.service}-${p.metric_name}`} prediction={p} />)}
         </div>
+      </section>
+      <section>
+        <h2 className="text-lg font-semibold mb-3">History</h2>
+        <PredictionTimeline />
       </section>
     </main>
   );
