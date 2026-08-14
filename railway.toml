@@ -1,0 +1,17 @@
+[build]
+builder = "dockerfile"
+
+[deploy]
+startCommand = ""
+
+[[services]]
+name = "simulator"
+build = { builder = "dockerfile", dockerfilePath = "simulator/Dockerfile" }
+
+[[services]]
+name = "consumer"
+build = { builder = "dockerfile", dockerfilePath = "consumer/Dockerfile" }
+
+[[services]]
+name = "prediction"
+build = { builder = "dockerfile", dockerfilePath = "prediction/Dockerfile" }
